@@ -36,11 +36,24 @@ struct ContentView: View {
 
                 Section("Diagnostics") {
                     NavigationLink(value: SidebarItem.traceroute) {
-                        Label("Visual Traceroute", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                        HStack(spacing: 10) {
+                            Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(TelemetryTheme.brandGradient)
+                                .frame(width: 18)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Visual Traceroute")
+                                    .font(.subheadline.weight(.semibold))
+                                Text("Hop path & GeoIP map")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 3)
                     }
                 }
             }
-            .navigationSplitViewColumnWidth(min: 230, ideal: 260)
+            .navigationSplitViewColumnWidth(min: 245, ideal: 270)
             .toolbar {
                 ToolbarItemGroup {
                     Button {
@@ -110,68 +123,77 @@ private struct PingSidebarRow: View {
     let target: PingTargetState
     @State private var isHovering = false
 
+    private var recentRTTs: [Double] {
+        target.samples.suffix(24).compactMap { $0.isSuccess ? $0.rttMs : nil }
+    }
+
     var body: some View {
-        HStack(spacing: 10) {
-            Circle()
-                .fill(statusColor)
-                .frame(width: 9, height: 9)
+        HStack(spacing: 8) {
+            PulseDot(color: statusColor, isActive: target.isRunning)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(target.name)
-                    .font(.headline)
+                    .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
                 if target.name != target.host {
                     Text(target.host)
-                        .font(.caption)
+                        .font(.caption2.monospaced())
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 4)
 
             if isHovering {
                 Button {
                     target.isRunning ? target.stop() : target.start()
                 } label: {
                     Image(systemName: target.isRunning ? "stop.circle.fill" : "play.circle.fill")
-                        .foregroundStyle(target.isRunning ? .red : .accentColor)
+                        .foregroundStyle(target.isRunning ? TelemetryTheme.coral : TelemetryTheme.cyan)
                         .font(.title3)
                 }
                 .buttonStyle(.plain)
                 .help(target.isRunning ? "Stop Ping" : "Start Ping")
             } else {
-                VStack(alignment: .trailing, spacing: 2) {
-                    if let ms = target.statistics.currentMs {
-                        Text(String(format: "%.1f ms", ms))
-                            .font(.caption.monospacedDigit())
-                            .fontWeight(.medium)
-                    } else if target.isRunning {
-                        Text("—")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    if recentRTTs.count >= 2 {
+                        MiniSparkline(values: recentRTTs, color: statusColor)
+                            .frame(width: 36, height: 16)
                     }
 
-                    if target.statistics.sent > 0 {
-                        Text(String(format: "%.0f%% loss", target.statistics.lossPercentage))
-                            .font(.caption2.monospacedDigit())
-                            .foregroundStyle(target.statistics.lossPercentage > 0 ? .red : .secondary)
+                    VStack(alignment: .trailing, spacing: 1) {
+                        if let ms = target.statistics.currentMs {
+                            Text(String(format: "%.1f ms", ms))
+                                .font(.caption.monospacedDigit().weight(.semibold))
+                                .foregroundStyle(statusColor)
+                        } else if target.isRunning {
+                            Text("—")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+
+                        if target.statistics.sent > 0 {
+                            Text(String(format: "%.0f%% loss", target.statistics.lossPercentage))
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(target.statistics.lossPercentage > 0 ? TelemetryTheme.coral : .secondary)
+                        }
                     }
                 }
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
         .onHover { hovering in
             isHovering = hovering
         }
     }
 
     private var statusColor: Color {
-        guard target.isRunning else { return .secondary.opacity(0.4) }
-        guard let last = target.samples.last else { return .yellow }
-        if !last.isSuccess { return .red }
-        if let ms = last.rttMs, ms > target.highLatencyThresholdMs { return .orange }
-        return .green
+        guard target.isRunning else { return .secondary.opacity(0.45) }
+        guard let last = target.samples.last else { return TelemetryTheme.amber }
+        if !last.isSuccess { return TelemetryTheme.coral }
+        if let ms = last.rttMs, ms > target.highLatencyThresholdMs { return TelemetryTheme.amber }
+        return TelemetryTheme.emerald
     }
 }
 
@@ -186,8 +208,13 @@ private struct AddPingTargetSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Add Ping Target")
-                .font(.title2.bold())
+            HStack(spacing: 10) {
+                Image(systemName: "waveform.path.ecg")
+                    .font(.title2)
+                    .foregroundStyle(TelemetryTheme.brandGradient)
+                Text("Add Ping Target")
+                    .font(.title2.bold())
+            }
 
             Form {
                 TextField("Display Name (optional)", text: $name)
