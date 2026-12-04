@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000010000000000000001 /* PingTracePro */ = {
+		A10000010000000000000001 /* EchoHop */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PingTracePro;
+			path = EchoHop;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -28,7 +28,7 @@
 		A30000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				A10000010000000000000001 /* PingTracePro */,
+				A10000010000000000000001 /* EchoHop */,
 				A30000020000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -36,7 +36,7 @@
 		A30000020000000000000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A40000010000000000000001 /* Ping Trace Pro.app */,
+				A40000010000000000000001 /* EchoHop.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -44,9 +44,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A50000010000000000000001 /* PingTracePro */ = {
+		A50000010000000000000001 /* EchoHop */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A60000020000000000000001 /* Build configuration list for PBXNativeTarget "PingTracePro" */;
+			buildConfigurationList = A60000020000000000000001 /* Build configuration list for PBXNativeTarget "EchoHop" */;
 			buildPhases = (
 				A70000010000000000000001 /* Sources */,
 				A20000010000000000000001 /* Frameworks */,
@@ -57,13 +57,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000010000000000000001 /* PingTracePro */,
+				A10000010000000000000001 /* EchoHop */,
 			);
-			name = PingTracePro;
+			name = EchoHop;
 			packageProductDependencies = (
 			);
-			productName = PingTracePro;
-			productReference = A40000010000000000000001 /* Ping Trace Pro.app */;
+			productName = EchoHop;
+			productReference = A40000010000000000000001 /* EchoHop.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -81,7 +81,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A60000010000000000000001 /* Build configuration list for PBXProject "PingTracePro" */;
+			buildConfigurationList = A60000010000000000000001 /* Build configuration list for PBXProject "EchoHop" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -95,13 +95,13 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A50000010000000000000001 /* PingTracePro */,
+				A50000010000000000000001 /* EchoHop */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXFileReference section */
-		A40000010000000000000001 /* Ping Trace Pro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Ping Trace Pro.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A40000010000000000000001 /* EchoHop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EchoHop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -173,14 +173,14 @@
 		A90000030000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PingTracePro/PingTracePro.entitlements;
+				CODE_SIGN_ENTITLEMENTS = EchoHop/EchoHop.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Ping Trace Pro";
+				INFOPLIST_KEY_CFBundleDisplayName = "EchoHop";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -188,8 +188,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pingtracepro.app;
-				PRODUCT_NAME = "Ping Trace Pro";
+				PRODUCT_BUNDLE_IDENTIFIER = com.echohop.app;
+				PRODUCT_NAME = "EchoHop";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -198,14 +198,14 @@
 		A90000040000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = PingTracePro/PingTracePro.entitlements;
+				CODE_SIGN_ENTITLEMENTS = EchoHop/EchoHop.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Ping Trace Pro";
+				INFOPLIST_KEY_CFBundleDisplayName = "EchoHop";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -213,8 +213,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pingtracepro.app;
-				PRODUCT_NAME = "Ping Trace Pro";
+				PRODUCT_BUNDLE_IDENTIFIER = com.echohop.app;
+				PRODUCT_NAME = "EchoHop";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -223,7 +223,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A60000010000000000000001 /* Build configuration list for PBXProject "PingTracePro" */ = {
+		A60000010000000000000001 /* Build configuration list for PBXProject "EchoHop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A90000010000000000000001 /* Debug */,
@@ -232,7 +232,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A60000020000000000000001 /* Build configuration list for PBXNativeTarget "PingTracePro" */ = {
+		A60000020000000000000001 /* Build configuration list for PBXNativeTarget "EchoHop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A90000030000000000000001 /* Debug */,

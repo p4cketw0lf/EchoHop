@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PingTraceProApp: App {
+struct EchoHopApp: App {
     @State private var appState = AppState()
     @AppStorage("appearanceMode") private var appearanceModeRaw: String = AppearanceMode.system.rawValue
 
