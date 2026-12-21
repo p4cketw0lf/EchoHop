@@ -6,10 +6,14 @@ enum SidebarItem: Hashable {
 }
 
 struct ContentView: View {
+    @Environment(\.openURL) private var openURL
     @Bindable var appState: AppState
+    @Bindable var updateChecker: UpdateChecker
     @AppStorage("appearanceMode") private var appearanceModeRaw: String = AppearanceMode.system.rawValue
     @State private var selection: SidebarItem? = .traceroute
     @State private var showingAddTarget = false
+
+    private static let buyMeACoffeeURL = URL(string: "https://buymeacoffee.com/thomasjohnston")!
 
     var body: some View {
         NavigationSplitView {
@@ -91,6 +95,27 @@ struct ContentView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .automatic) {
+                    Button {
+                        updateChecker.presentAndCheck()
+                    } label: {
+                        Image(systemName: "arrow.down.circle")
+                    }
+                    .help("Check for Updates")
+                    .accessibilityLabel("Check for Updates")
+                }
+
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        openURL(Self.buyMeACoffeeURL)
+                    } label: {
+                        Image(systemName: "cup.and.saucer.fill")
+                            .foregroundStyle(TelemetryTheme.amber)
+                    }
+                    .help("Buy me a coffee")
+                    .accessibilityLabel("Buy me a coffee")
+                }
+
+                ToolbarItem(placement: .automatic) {
                     Picker("Appearance", selection: $appearanceModeRaw) {
                         ForEach(AppearanceMode.allCases) { mode in
                             Label(mode.label, systemImage: mode.systemImage)
@@ -115,6 +140,9 @@ struct ContentView: View {
                     newest.start()
                 }
             }
+        }
+        .sheet(isPresented: $updateChecker.isSheetPresented) {
+            UpdateSheetView(updater: updateChecker)
         }
     }
 }
